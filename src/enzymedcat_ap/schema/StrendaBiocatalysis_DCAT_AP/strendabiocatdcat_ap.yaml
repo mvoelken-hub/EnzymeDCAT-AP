@@ -15,7 +15,8 @@ prefixes:
   schema: http://schema.org/
   PATO: http://purl.obolibrary.org/obo/PATO_
   example: http://www.example.org/rdf#
-  AFE: http://purl.allotrope.org/ontologies/equipment#AFE_ 
+  AFE: http://purl.allotrope.org/ontologies/equipment#AFE_
+  PREFER: http://purl.obolibrary.org/obo/PREFER_
 default_prefix: enzymedcat_ap
 default_range: string
 
@@ -29,7 +30,7 @@ classes:
   # Biocatalyst
   BiocatalystPurchased:
     is_a: #todo Marc
-    class_uri: # No results!
+    class_uri: PREFER:0000012
     description: "Important information to characterize the biocatalyst and determine its origin.Biocatalyst self-produced"
     slots:
       - has_name
@@ -48,7 +49,7 @@ classes:
       - has_formulation
   BiocatalystSelfProduced:
     is_a: #todo Marc
-    class_uri:
+    class_uri: PREFER:0000012
     description: "Important information to characterize the biocatalyst and to describe it clearly."
     slots:
       - has_name
@@ -129,7 +130,7 @@ classes:
   StorageConditions:
     is_a: #todo Marc
     class_uri:
-    description: ""
+    description: "Storage conditions and handling information for biocatalysts or components, including storage temperature and start date, additives, applicable drying methods, and other treatments relevant to reproducibility."
     slots:
       - has_temperature
       - has_temperature_unit
@@ -165,16 +166,6 @@ classes:
       - has_formulation
       - has_solubility_limit
       - has_solubility_limit_unit
-  ComponentsStorageConditions:
-    is_a: #todo Marc
-    class_uri:
-    description: ""
-    slots:
-      - has_temperature
-      - has_temperature_unit
-      - has_storage_start
-      - has_additives
-      - has_special_treatment
 
   # Operation Mode
   Batch:
@@ -612,7 +603,7 @@ slots:
   # BiocatalystPurchased
   has_name:
     slot_uri: # todo Marc
-    description: "The name of the biocatalyst can be either generic based on the catalyzed reaction, for example, 'lipase' or more specifically by describing the genus and species, such as '"
+    description: "Name used to identify the biocatalyst or component, such as an enzyme name, common or trade name, or systematic chemical name."
   has_ec_number:
     slot_uri: # todo Marc
     description: "Numerical classification system that categorizes enzymes based on their biochemical function and reaction mechanism, such as EC 3.1.4.12."
@@ -634,26 +625,26 @@ slots:
     description: "The DNA sequence of the biocatalyst including any tags and linkers."
   has_origin_organism:
     slot_uri: # todo Marc
-    description: "The specific species or source from which the enzyme is derived or isolated. It includes information about the genus and species of the organism. However, the cell type from which the biocatalyst is        derived could be bacterial, as well as plant, animal, or other sources. ("
+    description: "Organism or biological source from which the biocatalyst or enzyme is derived or isolated, including its genus and species where known."
   has_supplier:
     slot_uri: # todo Marc
-    description: "Information about the supplier from which the enzyme was purchased. If possible, a reference for the purchased biocatalyst should also be provided."
+    description: "Supplier or source of the biocatalyst, component, or equipment, including manufacturer or product-identifying details when available."
   has_production_organism:
     slot_uri: # todo Marc
-    description: "Information about the organism in which the biocatalyst was produced is crucial in the context of heterologous gene expression."
+    description: "Organism in which the biocatalyst was produced, including the production host where relevant."
   has_posttranslational_modification:
     slot_uri: # todo Marc
     description: "Information about any chemical modifications or alterations that occur to the biocatalyst's protein structure after translation, such as phosphorylation, glycosylation, acetylation,               methylation, ubiquitination and other modifications."
   has_purity:
     slot_uri: # todo Marc
-    description: "Purity of enzymes typically expressed in percentage (%). It is usually stated as the percentage of the pure enzyme or active component relative to the total mass of the enzyme preparation."
+    description: "Purity of the biocatalyst or component, expressed as the proportion of the desired or pure substance in the preparation."
     range: float
   has_purity_specification:
     slot_uri: # todo Marc
-    description: "Description of how the purity of the biocatalyst was determined. In case of purchased enzymes, this information is often available from the product specification sheet."
+    description: "Method or specification used to determine or document the purity of the biocatalyst."
   has_formulation:
     slot_uri: # todo Marc
-    description: "Depending on the formulation, the biocatalyst can exist either in a dissolved state within a solvent or as a solid powder. It defines the physical state in which the biocatalyst is used. Additional information regarding the application or formulation in the experiment should be entered in the next subcategory."
+    description: "Physical form and preparation or application state of the biocatalyst or component, such as dissolved, liquid, powder, dried, or wet."
 
   # BiocatalystSelfProduced
   has_sequence_plasmid:
@@ -664,7 +655,7 @@ slots:
     description: "All DNA sequence changes (e.g. codon optimization for"
   has_purification_method:
     slot_uri: # todo Marc
-    description: "The choice of purification methods is diverse and can impact the enzyme, with possible methods including chromatographic techniques, precipitation, HPLC, ultrafiltration, dialysis, salt fractionation,      etc."
+    description: "Methods used to purify or separate the biocatalyst, including applicable enzyme or cell purification techniques."
 
   # CellFreeProduction
   has_source_of_cellfree_extract:
@@ -672,14 +663,14 @@ slots:
     description: "Specifiy the organism or cell type from which the cell-free extract is derived (e.g., by describing the genus and species). These could be bacterial, plant, animal, or another sources. If available, reference can be made to an appropriate database entry."
   has_concentration:
     slot_uri: # todo Marc
-    description: "Concentration of the biocatalyst."
+    description: "Concentration of the component, biocatalyst, cells, or immobilized material, as applicable."
     range: float
   has_concentration_unit:
     slot_uri: # todo Marc
-    description: "Concentration of the biocatalyst is typically expressed in g/L (grams per liter)."
+    description: "Unit used to express the concentration of the component, biocatalyst, cells, or immobilized material."
   has_concentration_determination_method:
     slot_uri: # todo Marc
-    description: "It is important to specify the type of concentration determination. There are numerous methods available to determine protein content, yet only a few are suitable for estimating or determining the protein content of the target protein within a mixture. Some of these methods include activity assays or the Western blotting technique, which relies on prior SDS-PAGE and antibody binding for detection."
+    description: "Method used to determine the concentration of the component, biocatalyst, cells, or immobilized material."
 
   # CrudeCellExtract
   has_cell_disruption_process:
@@ -723,17 +714,17 @@ slots:
   # StorageConditions
   has_temperature:
     slot_uri: # todo Marc
-    description: "The temperature at which the reactant is stored."
+    description: "Temperature during storage, reaction, or measurement, as applicable."
     range: float
   has_temperature_unit:
     slot_uri: # todo Marc
     description: "The temperature can be specified in units such as K, °C, or °F."
   has_storage_start:
     slot_uri: # todo Marc
-    description: "The date since the biocatalyst has been stored."
+    description: "Date on which storage of the biocatalyst or component began."
   has_additives:
     slot_uri: # todo Marc
-    description: "Additives for the storage of biocatalyst can include antioxidants, stabilizers, drying agent, or even inert gases (argon, nitrogen), among others."
+    description: "Additional substances used in storage, such as stabilizers, drying agents, or inert gases."
   has_drying_method:
     slot_uri: # todo Marc
     description: "For biocatalysts, various drying methods are employed (e.g., freeze-drying, also known as lyophilization, spray-drying, a method that involves atomizing a solution into small particles before drying, or vacuum drying, which removes moisture through low-pressure conditions). ("
@@ -761,7 +752,7 @@ slots:
   # Batch
   has_reactor_type:
     slot_uri: # todo Marc
-    description: ""
+    description: "Type or design of the reactor used for the biological or chemical process, including its reactor configuration."
 
   # DynamicTemperature_TFCR
   has_temperature_beginning:
@@ -774,7 +765,7 @@ slots:
     range: float
   has_event_description:
     slot_uri: # todo Marc
-    description: "Information regarding the event that caused the temperature change. In the case of a fed-batch reaction protocol, this event can also be the planned adjustment of the temperature to another specific        value based on the current progress of the reaction process."
+    description: "Description of the event or planned intervention that caused or accompanied a change in reaction conditions."
   has_temperature_at_XY:
     slot_uri: # todo Marc
     description: "The temperature can also be measured at a variably chosen time point"
@@ -785,7 +776,7 @@ slots:
     range: float
   has_time_unit:
     slot_uri: # todo Marc
-    description: "Common units for specifying time can be s (seconds), min (minutes) h (hours)."
+    description: "Unit used to express a time value, such as seconds, minutes, or hours."
   has_temperature_gradient_beginning:
     slot_uri: # todo Marc
     description: "The initial temperature from which the temperature gradient begins. ("
@@ -796,14 +787,14 @@ slots:
     range: float
   has_gradient_length:
     slot_uri: # todo Marc
-    description: "The distance or time span over which the temperature gradient is applied. ("
+    description: "Distance or time span over which a pH or temperature gradient is applied."
     range: float
   has_gradient_length_unit:
     slot_uri: # todo Marc
     description: "The gradient length can be specified either as the physical distance (e.g. in meters) or as the time span (e.g. in minutes). ("
   has_measurement_points:
     slot_uri: # todo Marc
-    description: "Information about the locations or time points where temperature measurements are taken to monitor the gradient. This can be important to ensure that the gradient behaves as intended.                       ("
+    description: "Locations or time points at which pH or temperature measurements are taken to monitor a gradient."
 
   # DynamicpH_TFCR
   has_pH_beginning:
@@ -820,7 +811,7 @@ slots:
     range: float
   has_detected_when:
     slot_uri: # todo Marc
-    description: "Specification whether all components of the reaction solution were already present or if some were added after the measurement at the timepoint of the pH measurement."
+    description: "When the pH was measured relative to reaction progress and the presence or addition of reaction components."
   has_detected_how:
     slot_uri: # todo Marc
     description: "The pH value of a reaction can be determined in various ways, such as using a pH meter, pH paper, titration, electrochemical sensors, or other methods."
@@ -839,7 +830,7 @@ slots:
   # GasPhase_TFCR
   has_gas_type:
     slot_uri: # todo Marc
-    description: "Information about the type of gas used, whether it's nitrogen dioxide, argon, oxygen or other gases."
+    description: "Type of gas used in the reaction or gas phase."
   has_gas_amount:
     slot_uri: # todo Marc
     description: "Concentration of the gas in the gas phase."
@@ -851,7 +842,7 @@ slots:
   # LiquidPhase_TFCR
   has_liquid_type:
     slot_uri: # todo Marc
-    description: "Information about the type of liquid used, whether it is an organic solvent, an aqueous buffer or a mixture of both."
+    description: "Type or composition of liquid used, such as an organic solvent, aqueous buffer, or their mixture."
   has_liquid_amount:
     slot_uri: # todo Marc
     description: "Amount of the liquid added to the reaction."
@@ -873,7 +864,7 @@ slots:
     description: "The unit of ionic strength is usually expressed in mol/L (moles per liter), or in mmol/L (millimoles per liter). ("
   has_further_additives:
     slot_uri: # todo Marc
-    description: "Further additive like cosolvents used to increase solubility of reactants, e.g. DMSO."
+    description: "Additional additives, such as cosolvents, used in the reaction system, for example to improve component solubility."
   has_Flow_rate:
     slot_uri: # todo Marc
     description: "The flow rate must be specified to determine how fast a liquid or gas is flowing through a reactor or system."
@@ -894,16 +885,16 @@ slots:
     description: "Information about the type of solid used, whether it is a support material, solid catalyst, or any other solid compound."
   has_solid_amount:
     slot_uri: # todo Marc
-    description: "Mass of the solid used in the reaction solution."
+    description: "Amount or mass of solid compound used in the reaction."
     range: float
   has_solid_unit:
     slot_uri: # todo Marc
-    description: "In the case of solids, common units like grams, milligrams, or micrograms can be used."
+    description: "Unit used to express the amount or mass of a solid compound."
 
   # pHConstant_TFCR
   has_pH_value:
     slot_uri: # todo Marc
-    description: "The value of the pH."
+    description: "pH value measured or maintained for the reaction."
     range: float
 
   # ActivityAndInitialReactionRate
@@ -1150,7 +1141,7 @@ slots:
     range: float
   has_speed_unit:
     slot_uri: # todo Marc
-    description: "The unit for stirring speed can be expressed in RPM (revolutions per minute), Hz (Hertz), or rad/s (radians per second), depending on the measurement instruments and scientific conventions used."
+    description: "Unit used to express stirring or shaking speed or frequency."
   has_height_of_stirrer_above_vessel_base:
     slot_uri: # todo Marc
     description: "The vertical distance between the bottom of the vessel or container (where the reaction takes place) and the lowest point of the stirring element or stirrer, which is usually located just above the         vessel base."
@@ -1167,11 +1158,11 @@ slots:
     description: "The units commonly used for expressing the stirring power are W/L (watts per liter) or kW/m³ (kilowatts per cubic meter)."
   has_stir_bar_size:
     slot_uri: # todo Marc
-    description: ""
+    description: "Length, diameter, or volume of the stir bar used; its size can affect mixing relative to the reaction volume and vessel."
     range: float
   has_stir_bar_size_unit:
     slot_uri: # todo Marc
-    description: ""
+    description: "Unit used to express the stir bar's dimensions or volume, such as mm, cm, inches, or mL."
     range: float
   has_stir_bar_shape:
     slot_uri: # todo Marc
@@ -1189,7 +1180,7 @@ slots:
     description: "The total number of wells or cavities in the plate."
   has_well_shape:
     slot_uri: # todo Marc
-    description: ""
+    description: "Shape of the plate wells, such as round, rectangular, or square."
   has_well_volume:
     slot_uri: # todo Marc
     description: "The volume of each well is, usually expressed in µL (microliters)."
@@ -1232,17 +1223,17 @@ slots:
     description: "There are several types of Stirred Tank Reactors, differing in design and intended use. A detailed description is required."
   has_material:
     slot_uri: # todo Marc
-    description: "Material the reactor is made of, e.g. glass, polypropylene etc."
+    description: "Material from which the reactor or equipment is made."
   has_volume:
     slot_uri: # todo Marc
-    description: "Indicate the total volume capacity of the Stirred Tank Reactor."
+    description: "Total volume capacity of the reactor."
     range: float
   has_volume_unit:
     slot_uri: # todo Marc
     description: "The volume is typically expressed in L (liters)."
   has_geometry:
     slot_uri: # todo Marc
-    description: "The geometry of the reactor, in particular of interest is the ratio of height to width."
+    description: "Shape and geometry of the reactor, including relevant dimensions or proportions."
   has_bottom_type:
     slot_uri: # todo Marc
     description: "Shape of the bottom of the reactor, e.g. a round bottom or a flat bottom."
@@ -1287,8 +1278,9 @@ slots:
     description: "Indicate the type of closure or stopper used for the vial, as it affects sealing and the course of the reaction. If no closure or seal was used for the vial, this should be noted as well."
   has_special_treatment:
     slot_uri: # todo Marc
-    description: "If there are any other specific methods, procedures, characteristics or aspects related to the vial or its preparation for the reaction that are important for reproducibility and are not  described by the aforementioned metadata, they should be explained here."
+    description: "Additional methods, procedures, characteristics, or reproducibility-relevant details about the described subject that are not captured by the other fields."
 
 
 enums:
   
+RF
