@@ -20,6 +20,33 @@ prefixes:
   AFP: http://purl.allotrope.org/ontologies/process#AFP_
   EVORAO: https://w3id.org/evorao/plasmidSelection
   FOODON: http://purl.obolibrary.org/obo/FOODON_
+  dcatapplus: https://w3id.org/nfdi-de/dcat-ap-plus/
+  dcterms: http://purl.org/dc/terms/
+  dcat: http://www.w3.org/ns/dcat#
+  prov: http://www.w3.org/ns/prov#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  owl: http://www.w3.org/2002/07/owl#
+  skos: http://www.w3.org/2004/02/skos/core#
+  foaf: http://xmlns.com/foaf/0.1/
+  qudt: http://qudt.org/schema/qudt/
+  xsd: http://www.w3.org/2001/XMLSchema#
+  RO: http://purl.obolibrary.org/obo/RO_
+  OBI: http://purl.obolibrary.org/obo/OBI_
+  IAO: http://purl.obolibrary.org/obo/IAO_
+  BFO: http://purl.obolibrary.org/obo/BFO_
+  CHEBI: http://purl.obolibrary.org/obo/CHEBI_
+  CHMO: http://purl.obolibrary.org/obo/CHMO_
+  CHEMINF: http://semanticscience.org/resource/CHEMINF_
+  RXNO: http://purl.obolibrary.org/obo/RXNO_
+  SIO: http://semanticscience.org/resource/SIO_
+  AFR: http://purl.allotrope.org/ontologies/result#AFR_
+  ENVO: http://purl.obolibrary.org/obo/ENVO_
+  PROCO: http://purl.obolibrary.org/obo/PROCO_
+  VOC4CAT: https://w3id.org/nfdi4cat/voc4cat_
+  NCIT: http://purl.obolibrary.org/obo/NCIT_
+  adms: http://www.w3.org/ns/adms#
+  time: http://www.w3.org/2006/time#
 
 default_prefix: enzymedcat_ap
 default_range: string
@@ -132,7 +159,7 @@ classes:
       - has_concentration_determination_method
       - has_special_treatment
   StorageConditions:
-    is_a: #todo Marc
+    is_a: QuantitativeAttribute
     class_uri: PREFER:0000012
     description: "Storage conditions and handling information for biocatalysts or components, including storage temperature and start date, additives, applicable drying methods, and other treatments relevant to reproducibility."
     slots:
@@ -397,8 +424,8 @@ classes:
 
   # Results
   ActivityAndInitialReactionRate:
-    is_a: #todo Marc
-    class_uri: #todo Marc
+    is_a: QuantitativeAttribute
+    class_uri: strendcat_biocatalysis:00023
     description: "Reports biocatalyst activity and initial reaction rate, including their measured values, units, and any additional details needed to document the results."
     slots:
       - has_specific_activity
@@ -407,8 +434,8 @@ classes:
       - has_initial_reaction_rate_unit
       - has_special_treatment
   KineticParameters:
-    is_a: #todo Marc
-    class_uri: #todo Marc
+    is_a: QuantitativeAttribute
+    class_uri: SIO:000144
     description: "These parameters serve as benchmarks for understanding enzyme kinetics. The Km and kcat value is determined by all substrates involved in the reaction and not just one. Therefore, the concentrations of all substrates must be varied and the Km and kcat values calculated to obtain a common value instead of apparent values. For a comprehensive report around the technical key data of the kinetic parameters, see literature for further information, e.g. Pesci _et al._1, Bisswanger 2 ."
     slots:
       - has_michaelis_constant
@@ -428,8 +455,8 @@ classes:
       - has_enzyme_stability
       - has_special_treatment
   SelectivityAndSpecificity:
-    is_a: #todo Marc
-    class_uri: #todo Marc
+    is_a: QuantitativeAttribute
+    class_uri: strendcat_biocatalysis:00024
     description: "These parameters directly assess a catalyst's precision in converting specific substrates to desired products. For a comprehensive report around the technical key data of the selectivity and specificity, see literature for further information, e.g. Faber4, Liese _et al._3, Schurig5."
     slots:
       - has_stereoselectivity
@@ -444,16 +471,16 @@ classes:
       - has_regioselectivity
       - has_special_treatment
   ThermodynamicParameters:
-    is_a: #todo Marc
-    class_uri:
+    is_a: QuantitativeAttribute
+    class_uri: SIO:000144
     description: "Understanding the energy dynamics and spontaneity of reactions through thermodynamic parameters is essential for efficient biocatalysis. For a comprehensive report around the technical key data of the kinetic parameters, see literature for further information, e.g. Heintz6."
     slots:
       - has_gibbs_free_energy_change
       - has_enthalpy_change
       - has_special_treatment
   YieldAndConversion:
-    is_a: #todo Marc
-    class_uri: #todo Marc
+    is_a: QuantitativeAttribute
+    class_uri: strendcat_biocatalysis:00022
     description: "These metrics are vital for evaluating the success of a process, optimizing reaction conditions, and ensuring the production of high-quality products in biocatalytic applications. For a comprehensive report around the technical key data of yield and conversion, see literature for further information, e.g. Lies _et al._3."
     slots:
       - has_c_yield
@@ -535,8 +562,8 @@ classes:
       - has_stir_bar_shape
       - has_special_treatment
   Plate:
-    is_a: #todo Marc
-    class_uri: #todo Marc
+    is_a: ReactionVessel
+    class_uri: AFE:0000029 #todo Marc
     description: "It's crucial to provide detailed information about the plate type, material, well configuration, and other relevant specifications to ensure reproducibility and accuracy of the experimental setup.Stirred Tank Reactor"
     slots:
       - has_plate_type
@@ -563,8 +590,8 @@ classes:
       - has_position
       - has_special_treatment
   StirredTankReactor:
-    is_a: #todo Marc
-    class_uri: #todo Marc the format was vague http://opendata.inrae.fr/PO2/Ontology/TransformON/c_Vx9IX9
+    is_a: ReactionVessel
+    class_uri: VOC4CAT:0007103
     description: "Stirred Tank Reactors (STRs) are frequently employed as versatile and controlled vessels, allowing for precise regulation of key parameters like temperature, pH, and stirring speed. All relevant specifications or attributes need to be described.Tubular flow/continuous reactor"
     slots:
       - has_type
@@ -593,7 +620,7 @@ classes:
       - has_localisation_of_the_catalyst
       - has_special_treatment
   Vial:
-    is_a: #todo Marc
+    is_a: ReactionVessel
     class_uri: AFE:0000329
     description: "Vials are sealable containers available in various sizes and materials, playing a crucial role in sample storage and handling, as well as serving as reaction vessels.Plate"
     slots:
@@ -640,14 +667,16 @@ slots:
     slot_uri: # todo Marc
     description: "Information about any chemical modifications or alterations that occur to the biocatalyst's protein structure after translation, such as phosphorylation, glycosylation, acetylation,               methylation, ubiquitination and other modifications."
   has_purity:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "Purity of the biocatalyst or component, expressed as the proportion of the desired or pure substance in the preparation."
     range: float
   has_purity_specification:
     slot_uri: # todo Marc
     description: "Method or specification used to determine or document the purity of the biocatalyst."
   has_formulation:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000053
+    is_a: has_qualitative_attribute
     description: "Physical form and preparation or application state of the biocatalyst or component, such as dissolved, liquid, powder, dried, or wet."
 
   # BiocatalystSelfProduced
@@ -700,7 +729,8 @@ slots:
 
   # PurifiedBiocatalyst
   has_activity:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "The activity of the biocatalyst can be expressed either as volumetric activity, which considers the total activity of the enzyme in the solution, or as specific activity, which takes into account the       enzyme's purity and indicates the activity of an enzyme per unit of enzyme protein or enzyme mass. If the biocatalyst has been purchased, it is advisable to look up more precise information (e.g. via an SOP)            regarding the activities specified by the manufacturer, as these may differ from the values determined by yourself (different activity assays can lead to different activity values). In addition, the loss of activity of the biocatalyst over the storage period should be taken into account."
     range: float
   has_activity_unit:
@@ -746,7 +776,8 @@ slots:
     slot_uri: # todo Marc
     description: "One or more identifiers that refer to the compound, such as CAS number, PubChem code, InChI code, etc."
   has_solubility_limit:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "This limit represents the maximum concentration of a component, which might include gases, that can dissolve in a solution or gas phase. ("
     range: float
   has_solubility_limit_unit:
@@ -790,14 +821,16 @@ slots:
     description: "The target temperature reached after the temperature gradient is applied. ("
     range: float
   has_gradient_length:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "Distance or time span over which a pH or temperature gradient is applied."
     range: float
   has_gradient_length_unit:
     slot_uri: # todo Marc
     description: "The gradient length can be specified either as the physical distance (e.g. in meters) or as the time span (e.g. in minutes). ("
   has_measurement_points:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000053
+    is_a: has_qualitative_attribute
     description: "Locations or time points at which pH or temperature measurements are taken to monitor a gradient."
 
   # DynamicpH_TFCR
@@ -833,7 +866,8 @@ slots:
 
   # GasPhase_TFCR
   has_gas_type:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000053
+    is_a: has_qualitative_attribute
     description: "Type of gas used in the reaction or gas phase."
   has_gas_amount:
     slot_uri: # todo Marc
@@ -845,7 +879,8 @@ slots:
 
   # LiquidPhase_TFCR
   has_liquid_type:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000053
+    is_a: has_qualitative_attribute
     description: "Type or composition of liquid used, such as an organic solvent, aqueous buffer, or their mixture."
   has_liquid_amount:
     slot_uri: # todo Marc
@@ -860,7 +895,8 @@ slots:
     slot_uri: # todo Marc
     description: "The solvent used in the reaction system, e.g. a buffered aqueous solution or an organic solvent."
   has_ionic_strength:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "Ionic strength calculated according to the dissolved ions in the solvent. The following formula can be used: $$I = \\frac{1}{2} \\sum"
     range: float
   has_ionic_strength_unit:
@@ -891,7 +927,8 @@ slots:
 
   # SolidPhase_TFCR
   has_solid_type:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000053
+    is_a: has_qualitative_attribute
     description: "Information about the type of solid used, whether it is a support material, solid catalyst, or any other solid compound."
   has_solid_amount:
     slot_uri: # todo Marc
@@ -903,14 +940,16 @@ slots:
 
   # ActivityAndInitialReactionRate
   has_specific_activity:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "The specific activity refers to the amount of product formed or substrate consumed per unit of enzyme per unit of time."
     range: float
   has_specific_activity_unit:
     slot_uri: # todo Marc
     description: "The specific activity is typically expressed in µmol/min/mg (micromoles per minute per milligram of protein)."
   has_initial_reaction_rate:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "The initial reaction rate refers to the rate at which the product is formed in the first 10% of the enzymatic reaction under specific initial substrate concentrations and reaction conditions."
     range: float
   has_initial_reaction_rate_unit:
@@ -919,35 +958,40 @@ slots:
 
   # KineticParameters
   has_michaelis_constant:
-    slot_uri: # todo Marc vague: http://purl.obolibrary.org/obo/STATO_0000272, http://purl.obolibrary.org/obo/STATO_0000272
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "The Michaelis-Menten constant (Km​) represents the substrate concentration at which an enzyme achieves half of its maximum reaction rate."
     range: float
   has_michaelis_constant_unit:
     slot_uri: # todo Marc  vague: http://purl.obolibrary.org/obo/STATO_0000272, http://purl.obolibrary.org/obo/STATO_0000272
     description: "The unit of the Michaelis-Menten constant (Km​) is typically expressed as moles per liter (M or mM)."
   has_maximum_reaction_rate:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "Vmax, the maximum reaction rate, represents the speed at which an enzyme-catalyzed reaction reaches saturation, indicating the maximum achievable rate of product formation under optimal substrate concentration (where enzymes are predominantly saturated with substrates)."
     range: float
   has_maximum_reaction_rate_unit:
     slot_uri: # todo Marc
     description: "The unit of Vmax (maximum reaction rate) is typically represented as concentration per time, such as moles per liter per second (mol/L/s or mM/s)."
   has_turnover_number:
-    slot_uri: # todo Marc vague: http://www.bioassayontology.org/bao#BAO_0000481 , http://purl.obolibrary.org/obo/MI_0645 , http://www.bioassayontology.org/bao#BAO_0000481
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "The turnover number (kcat) measures the number of substrate molecules converted to product per active site of an enzyme per unit time when the enzyme is fully saturated with substrate."
     range: float
   has_turnover_number_unit:
     slot_uri: # todo Marc vague: http://www.bioassayontology.org/bao#BAO_0000481 , http://purl.obolibrary.org/obo/MI_0645 , http://www.bioassayontology.org/bao#BAO_0000481
     description: "The unit of turnover number (kcat) is typically expressed as moles of product per mole of enzyme per second or per minute (time-1)."
   has_catalytic_efficiency:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "Catalytic efficiency (kcat/Km) is a measure of how effectively an enzyme converts substrate into product, often quantified as the ratio of the turnover number (kcat) to the Michaelis-Menten constant (Km)."
     range: float
   has_catalytic_efficiency_unit:
     slot_uri: # todo Marc
     description: "The typical unit for catalytic efficiency (kcat/Km) is M-1s-1."
   has_dissociation_constant:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "The dissociation constant (Kd) is a measure that represents the equilibrium between a complex and its dissociated components."
     range: float
   has_dissociation_constant_unit:
@@ -957,18 +1001,21 @@ slots:
     slot_uri: # todo Marc
     description: "Enzyme inhibition encompasses various forms, including competitive, non-competitive, uncompetitive, mixed, and irreversible inhibition. Each type has different effects on the enzyme's function and plays a crucial role in regulating biochemical processes."
   has_inhibition_constant:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "The inhibition constant (Ki) describes the affinity of an inhibitor for an enzyme. It indicates how effectively an inhibitor influences enzyme activity. A lower Ki value suggests a strong binding of the inhibitor to the enzyme."
     range: float
   has_inhibition_constant_unit:
     slot_uri: # todo Marc
     description: "The units for the inhibition constant (Ki) are commonly expressed in M (mol per liter) or related units."
   has_hill_coefficient:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "The Hill coefficient is a parameter used to describe cooperativity in the binding of molecules to proteins. It is employed in enzyme reactions, e.g. oxygen binding to hemoglobin, to indicate whether there is positive (cooperative) or negative (anticooperative) binding. A Hill coefficient greater than 1 indicates positive cooperativity, while a value less than 1 indicates negative cooperativity. A value of exactly 1 indicates no cooperativity."
     range: float
   has_enzyme_stability:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "The stability of enzymes is often characterized by various parameters such as the enzyme's half-life under specific conditions, the decline in activity over time, or the preservation of catalytic activity under different environmental conditions."
 
   # SelectivityAndSpecificity
@@ -980,21 +1027,24 @@ slots:
     description: "Enantioselectivity, or enantiomeric ratio (E), defines the enzyme's capability to preferentially catalyze the transformation of one enantiomer over its mirror-image counterpart. This trait highlights the enzyme's ability to favor a specific enantiomer either as a product or as the preferred substrate for a reaction."
     range: float
   has_enantiomeric_excess:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "The enantiomeric excess ("
     range: float
   has_enantiomeric_excess_unit:
     slot_uri: # todo Marc
     description: "The primary unit used for enantiomeric excess ("
   has_diastereomeric_excess:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "The diasteriomeric excess ("
     range: float
   has_diasteriomeric_excess_unit:
     slot_uri: # todo Marc
     description: "The primary unit used for diasteriomeric excess ("
   has_isomeric_content:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "The isomeric content ("
     range: float
   has_isomeric_content_unit:
@@ -1009,10 +1059,12 @@ slots:
 
   # ThermodynamicParameters
   has_gibbs_free_energy_change:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "The Gibbs free energy ("
   has_enthalpy_change:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "The enthalpy ("
 
   # YieldAndConversion
@@ -1024,7 +1076,8 @@ slots:
     slot_uri: # todo Marc
     description: "The yield is typically expressed in percentages (%), reflecting the ratio of the actual obtained product quantity to the theoretical maximum product quantity that could be obtained under ideal conditions."
   has_space_time_yield:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "Space-time yield in biocatalysis refers to the mass of product obtained per unit volume of the reactor per unit time. Other terms commonly used in the literature are"
     range: float
   has_space_time_yield_unit:
@@ -1043,7 +1096,8 @@ slots:
     slot_uri: # todo Marc
     description: "Techniques or methods used to halt the reaction, including the chemicals or procedures employed (e.g., heat treatment). Accurate documentation of quenching methods in enzymatic reactions is vital as        these methods can significantly impact subsequent analytical procedures. For instance, opting for an organic solvent as a quenching reagent can notably enhance the solubility of substrates or products, directly         influencing downstream analyses."
   has_quenching_ratio:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "Information about the precise ratio or volume of the quenching solution in relation to the reaction mixture. ("
   has_treatment_procedure:
     slot_uri: # todo Marc
@@ -1064,7 +1118,8 @@ slots:
     slot_uri: # todo Marc
     description: "Information about whether the reaction vessel was opened for sampling or not."
   has_gas_phase:
-    slot_uri: # todo Marc
+    slot_uri: BFO:0000051
+    is_a: has_part
     description: "Information about the composition of the gas phase above the reaction solution, including gases such as nitrogen, carbon dioxide, argon, oxygen or other gases."
   has_time:
     slot_uri: # todo Marc
@@ -1084,17 +1139,20 @@ slots:
     slot_uri: # todo Marc
     description: "In the context of enzymatic reactions or any chemical processes involving heterogeneous mixtures like a liquid and solid phase, essential parameters for describing the system involve the              composition of the phases, the percentage or fraction of the total volume occupied by the liquid-solid phase mixture, and further information."
   has_residence_time:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000086
+    is_a: has_quantitative_attribute
     description: "The residence time, often denoted as \"τ\" (tau), refers to the average amount of time a substance or component spends inside a specific system or reactor and is to be specified."
     range: float
   has_residence_time_unit:
     slot_uri: # todo Marc
     description: "The units for residence time can vary depending on the system and the units used for volume and flow rate. Common units include s (seconds), min (minutes), h (hours), or any time-related units."
   has_reynolds_number:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000053
+    is_a: has_qualitative_attribute
     description: "The Reynolds number (Re) is a dimensionless quantity used in fluid dynamics to predict the flow regime of a fluid within a specific system. It helps to determine whether the flow is laminar, turbulent, or     somewhere in between."
   has_passive_mixing:
-    slot_uri: # todo Marc
+    slot_uri: RO:0000053
+    is_a: has_qualitative_attribute
     description: "The design of the coils and the flow patterns created by the geometry of the tubing can lead to passive mixing as the fluid flows through the reactor without the need for external agitation. More           detailed information must be provided to describe the process."
   has_active_T_or_Y_mixer:
     slot_uri: # todo Marc
